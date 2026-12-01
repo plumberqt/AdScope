@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "AdScope",
+  "short_name": "AdScope",
+  "version": "1.0.0",
+  "description": "Free Competitor Ad Spy, Website Tracker Audit, Offline Swipe File, Local Excel/CSV & Google Sheets Sync, plus Multi-Provider AI Chat & Vision Analysis.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "downloads",
+    "identity",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://*.facebook.com/*",
+    "https://*.fbcdn.net/*",
+    "https://adstransparency.google.com/*",
+    "https://*.googlesyndication.com/*",
+    "https://displayads-formats.googleusercontent.com/*",
+    "https://i.ytimg.com/*",
+    "https://www.googleapis.com/*",
+    "https://sheets.googleapis.com/*",
+    "https://oauth2.googleapis.com/*",
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "AdScope — Brand Ads & Site Audit",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.facebook.com/ads/library*"],
+      "js": ["meta-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.facebook.com/ads/library*"],
+      "js": ["meta-panel.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://adstransparency.google.com/*"],
+      "js": ["google-main.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://adstransparency.google.com/*"],
+      "js": ["google-panel.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
